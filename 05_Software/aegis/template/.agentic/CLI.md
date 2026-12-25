@@ -425,9 +425,8 @@ python .agentic/aegis.py req security "Reject unsigned packages"
 python .agentic/aegis.py req reliability "Restore interrupted uploads"
 ```
 
-The generated file is a scaffold. Complete its statement, rationale,
-acceptance criteria, affected paths, and verification links before treating it
-as active.
+The generated file is a scaffold. Complete its requirement statement,
+verification, affected paths and linked tests before treating it as active.
 
 ## `status`
 
@@ -1051,7 +1050,8 @@ python .agentic/aegis.py explain C:\repo\src\export\m3u.py
 | Plain `check` finds errors or warnings | Exit 0; it remains advisory. |
 | `check --strict` finds a strict failure | Exit 1. |
 | `test` runs a configured command | Return that command's exit code. |
-| A configured command is stopped by its time limit | Exit 124, reported as proving nothing. |
+| `test` stops a configured command at its time limit | Exit 124, reported as proving nothing. |
+| `check --run` stops a configured command at its time limit | A `command-timeout` error that proves nothing; exit 0, or 1 with `--strict`. |
 
 For `anchor --json`, `evolution --json`, `check --json`, and `status --json`,
 successful stdout contains exactly one JSON document with a `schema` integer.

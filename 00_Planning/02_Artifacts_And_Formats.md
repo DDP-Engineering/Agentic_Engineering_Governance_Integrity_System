@@ -166,9 +166,10 @@ unsafe file paths still require a project-native command.
 ## Lean generated records
 
 `task`, `req` and context scaffolding in `init` omit the payload license header
-and the marked authoring notes; the records belong to the project. Markdown
-templates use `<!-- AEGIS:TEMPLATE` blocks with a standalone closing `-->`;
-requirement templates use `# AEGIS:TEMPLATE-BEGIN` / `# AEGIS:TEMPLATE-END`.
+and the marked authoring notes; the records belong to the project. The task
+and context templates use `<!-- AEGIS:TEMPLATE` blocks with a standalone closing
+`-->`; the requirement template uses `# AEGIS:TEMPLATE-BEGIN` /
+`# AEGIS:TEMPLATE-END`.
 The complete field guidance stays in the managed templates. Durable fields and
 unmarked data are preserved. Existing journals and requirements are not
 compacted or rewritten, so older ones keep their license header.

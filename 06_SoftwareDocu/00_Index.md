@@ -1,9 +1,10 @@
 # AEGIS - user documentation
 
 Guides for the current AEGIS source, including the OpenCode,
-Codex, Pi, Qwen Code and Claude Code integrations. Existing delivery archives
-and their build records are under `07_Delivery/`. Assigning a source version
-does not build or publish those packages.
+Codex, Pi, Qwen Code and Claude Code integrations. Delivery build records are
+under `07_Delivery/`; the archives themselves are built locally into its
+untracked `dist/` folder. Assigning a source version does not build or publish
+those packages.
 
 Start with installation and folders, then choose the relevant worked example.
 Examples illustrate the workflow; sample output is not evidence of a test run.
@@ -42,9 +43,8 @@ The installed `.agentic/AGENTS.md`, stage files and CLI define the repository
 workflow; integration source and package READMEs define host-specific behavior.
 A host plugin does not replace the core payload.
 
-This repository excludes documentation-only updates from AEGIS task governance.
-Edit and review documentation directly; use AEGIS for software-development work.
-Commits, pull requests, merges, releases and packaging follow the repository's
-own procedures, outside AEGIS.
+AEGIS governs software-development work. Edit and review documentation
+directly. Commits, pull requests, merges, releases and packaging follow the
+repository's own procedures, outside AEGIS.
 Backend registration checks do not establish Desktop GUI or model-led workflow
 acceptance; see the plugin guide for the recorded verification boundary.

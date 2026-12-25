@@ -1,9 +1,10 @@
 # Delivery
 
 This folder holds the **AEGIS 0.16.1** delivery archives and build records,
-built locally on **2026-11-17** from `166a0b9` plus the uncommitted source
-changes recorded in the build records. All download links refer to this local
-build. It is not committed, tagged or published yet.
+built locally on **2026-11-17** from `166a0b9` plus the source changes recorded
+in the build records. That source was then committed as `107689c` and
+published under the annotated tag `aegis-0.16.1`. The download links refer to
+the local build under `dist/`, which the repository does not track.
 
 AEGIS 0.16.0 was published on 2026-11-16 under the annotated tag
 `aegis-0.16.0`; its records remain in [aegis-0.16.0](aegis-0.16.0/BUILD.md).

@@ -173,7 +173,7 @@ repository root with:
 py -3.12 02_Tools/build_aegis_release.py --version <x.y.z>
 ```
 
-The builder validates the 15-file managed payload, runs the product suite,
+The builder validates the 18-file managed payload, runs the product suite,
 checks both archive inventories, and writes checksums and release metadata
 under `07_Delivery/`.
 

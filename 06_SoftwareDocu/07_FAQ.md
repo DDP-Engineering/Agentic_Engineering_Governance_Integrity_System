@@ -343,9 +343,7 @@ Configure and verify focused routing during [setup](01_Install_and_Setup.md#veri
 
 ## Does every edit require AEGIS?
 
-No. This repository uses AEGIS for software-development work. Documentation-only
-updates, packaging, release, deployment and repository-maintenance-only work
-are outside that scope unless explicitly requested. Commits, pushes, pull
-requests and merges follow the repository's own procedures in every case. This
-documentation refresh does not require a task journal, development test suite
-or a model call.
+No. AEGIS governs software-development work. Documentation-only updates,
+packaging, release, deployment and repository-maintenance-only work are
+outside that scope unless explicitly requested. Commits, pushes, pull
+requests and merges follow the repository's own procedures in every case.

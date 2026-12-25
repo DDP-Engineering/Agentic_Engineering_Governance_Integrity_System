@@ -366,7 +366,7 @@ with `pytest` and `ruff` installed, with Git and Node.js 22+ available:
 
 ```bash
 python -m pytest -q tests
-python -m ruff check .
+python -m ruff check template tests
 python template/.agentic/aegis.py --help
 ```
 

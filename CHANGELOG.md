@@ -34,5 +34,10 @@ All notable changes to AEGIS are documented in this file.
   `## State machine` or `## Log format` took the writes of `pause` and `log`.
 - Put a space after the `Specification compliance:` and
   `Implementation quality:` summary labels.
+- Correct the CLI reference: a command stopped by its time limit exits 124
+  under `test` only, and a requirement scaffold has no acceptance-criteria
+  field.
+- Document a lint command that passes on a clean checkout,
+  `python -m ruff check template tests`.
 
 Older releases are in [CHANGELOG-archive.md](CHANGELOG-archive.md).

@@ -2026,9 +2026,9 @@ def log_reminders(header: dict, task: str, message: str) -> list[str]:
     if owner not in STAGE_STEP_FILES or owner not in order or stage not in order \
             or order.index(owner) <= order.index(stage):
         return []
-    return [f"this line records {owner} work, but the journal is still at {stage}; once "
-            f"{stage} is accepted, run `python .agentic/aegis.py advance {task}` before "
-            f"more {owner} work"]
+    return [(f"this line records {owner} work, but the journal is still at {stage}; once "
+             f"{stage} is accepted, run `python .agentic/aegis.py advance {task}` before "
+             f"more {owner} work")]
 
 
 def checkpoint_hint(stage: str, task: str) -> str:

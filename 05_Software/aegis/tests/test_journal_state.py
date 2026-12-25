@@ -298,7 +298,7 @@ def test_advance_walks_a_task_to_done_without_a_deliver_stage(tmp_path, monkeypa
                    "--reason", "REQ-FUNC-1111 covers it")[0] == 0
     for _ in range(2):
         assert run(aegis, capsys, "advance", path.stem)[0] == 0
-    code, out = run(aegis, capsys, "advance", path.stem)
+    code, _out = run(aegis, capsys, "advance", path.stem)
     assert code == 1  # nothing follows done
     _text, data, state = journal(aegis, path)
     assert data["header"]["stage"] == "done"

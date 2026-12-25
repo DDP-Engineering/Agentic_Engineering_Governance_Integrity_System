@@ -37,7 +37,7 @@ remain those of the target repository.
 | `brief <task>` | Read-only deterministic bounded resume view. | First when resuming a task. |
 | `summary <task>` | Read-only print of the recorded State. | When the current snapshot is needed; `advance`, `pause` and `verdict` print it after writing. |
 | `components` | Read-only title-and-path catalogue of component knowledge pages. | Choose which concise component page to inspect. |
-| `check [--task] [--strict] [--run] [--full] [--json]` | Read-only unless `--run` executes configured commands. | Advisory governance feedback or CI proof. |
+| `check [--task] [--strict] [--run] [--dry-run] [--full] [--json]` | Read-only unless `--run` executes configured commands. | Advisory governance feedback or CI proof. |
 | `test [name] [--impacted] [--no-fallback] [--dry-run] [--base] [--task]` | Runs one configured command; `--task` appends its result. A preview or fallback refusal runs no command and writes no test evidence. | Inspect selection, run focused build checks, or retain consolidated verification evidence. |
 | `report <task>` | Appends a dated delivery report to the journal. | At the end of validate, once the evidence is final and before `advance` to `done`. |
 | `diagram [--component] [--task] [--out]` | Read-only unless `--out` writes the Mermaid text. | Inspect requirement coverage. |

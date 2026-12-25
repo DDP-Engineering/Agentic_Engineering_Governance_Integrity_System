@@ -376,7 +376,8 @@ twelve operations and the limits of the recorded verification.
 - **Core undo:** restore only the intended changes or revert an approved commit.
   A Git checkout does not include uncommitted work from another machine.
 - **Core removal:** preserve any records you need, remove `.agentic/` and remove
-  only its marked blocks from root `AGENTS.md`, `CLAUDE.md` and `QWEN.md`.
+  only its marked blocks from root `AGENTS.md`, `CLAUDE.md`, `QWEN.md` and
+  `.gitignore`.
 - **Host lifecycle:** use the package's `setup.mjs update`, `doctor` and
   `uninstall`. Host registration, ownership records and runtime paths live in
   the user's profile; verification jobs/logs live in a separate cache and are

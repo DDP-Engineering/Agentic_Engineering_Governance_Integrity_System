@@ -519,8 +519,8 @@ def test_frame_captures_evidence_intent_and_ambiguity_before_mechanics():
     for phrase in ("**Analyze.**", "**Challenge.**", "**Audit.**", "decision-blocking",
                    "`Decision-blocking questions`", "`Proposed behaviors`",
                    "Do not settle open behavior by convention",
-                   "an example that needs a value the user has not given names it, such "
-                   "as `N days`, instead of choosing a number"):
+                   ("an example that needs a value the user has not given names it, such "
+                    "as `N days`, instead of choosing a number")):
         assert phrase in frame, phrase
     assert (frame.index("Create the journal") < frame.index("**Analyze.**")
             < frame.index("**Challenge.**") < frame.index("When existing requirements")

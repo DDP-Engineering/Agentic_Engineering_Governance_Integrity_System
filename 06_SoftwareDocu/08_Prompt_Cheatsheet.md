@@ -102,7 +102,8 @@ available setup. Keep future features in draft/task records. Stop before committ
 ```
 
 *Check afterwards:* `python .agentic/aegis.py check` reports `result: ok`
-(or only NOTE lines if there is no merge base yet); the initial behavior test
+(or `result: NOTE` with only NOTE lines while the repository has no default
+branch to compare with); the initial behavior test
 runs via `python .agentic/aegis.py test`.
 
 ## Adopt a project - via an agent

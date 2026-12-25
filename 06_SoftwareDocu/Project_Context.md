@@ -24,8 +24,8 @@ Empty sections are valid when evidence is not yet available.
 license header and marked authoring notes. Existing bytes, including an empty
 file, are preserved.
 Upgrades replace managed templates and leave project context owned by the team.
-Only generic templates ship to downstream projects; this repository's populated
-context stays in its installed `.agentic/context/`.
+Only generic templates ship to downstream projects; a project's populated
+context stays in its own `.agentic/context/`.
 
 ## Creation and update lifecycle
 

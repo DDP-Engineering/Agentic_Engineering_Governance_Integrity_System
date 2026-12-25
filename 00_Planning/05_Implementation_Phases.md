@@ -105,10 +105,11 @@ for verification routes and links to recorded evidence.
 
 The development [evaluation guide](../05_Software/aegis/evaluations/README.md)
 defines the fixtures, transport, predicates, provenance and semantic review.
-Ten core cases exercise Frame, Validate and task-record resume. Fifteen
-capability cases add Specify, Design, Build, closing a validated task, one
-adoption component, enabled/disabled review, diagram settings, autopilot and
-stale-context repair. Six hold-out cases use a second domain whose cases never
+Ten core cases exercise Frame, Validate and task-record resume. Eighteen
+capability cases add Specify, Design, Build, closing a validated task,
+adoption (one component, the survey, the close and a four-session chain),
+enabled/disabled review, diagram settings, autopilot and stale-context
+repair. Six hold-out cases use a second domain whose cases never
 shaped a prompt rule; one of them carries a feature through five fresh sessions
 on one repository and checks the result with a hidden acceptance test. Common
 `.agentic/AGENTS.md` guidance and the task template participate in the same
@@ -138,8 +139,8 @@ inputs.
 
 Actual reviewers run in distinct fresh sessions against an immutable snapshot;
 writing two approval fields alone is insufficient. Coverage remains bounded:
-one chained lifecycle, and no adoption survey/close, native GUI discovery or
-every-host role-routing acceptance in these scenarios.
+one chained feature lifecycle and one chained adoption, and no native GUI
+discovery or every-host role-routing acceptance in these scenarios.
 
 ## Builders and distribution
 
