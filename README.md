@@ -177,7 +177,19 @@ The builder validates the 18-file managed payload, runs the product suite,
 checks both archive inventories, and writes checksums and release metadata
 under `07_Delivery/`.
 
-Assemble the optional agent packages separately, without assigning a version:
+With the core archives built, assemble the host archives, the documentation
+ZIP and the delivery records of the same version:
+
+```powershell
+python 02_Tools/build_aegis_delivery.py --version <x.y.z>
+```
+
+This builder adds the installation manuals to each host package and writes the
+checksums of all archives. It does not publish. The
+[tools guide](02_Tools/README.md) describes both builders.
+
+Assemble the agent package directories on their own, outside a delivery and
+without assigning a version:
 
 ```bash
 node 02_Tools/build_agent_plugins.mjs --output <fresh-output-directory>
