@@ -1,0 +1,66 @@
+{
+  "artifacts": {
+    "AEGIS-Documentation-0.17.0.zip": {
+      "sha256": "1050b419740544efaf02a924ab34f9371276bd4bd38464281b181c4be75cb3e9",
+      "size": 1547022
+    },
+    "aegis-0.17.0-linux.tar.gz": {
+      "sha256": "bdc5557fad360b86ae188aaafb141a1fa9ceade659185a35e7e56525dadc3397",
+      "size": 180766
+    },
+    "aegis-0.17.0-windows.zip": {
+      "sha256": "cad8bb23ec862df113ecd2aed525becadd9375fbc14637b8ad02abe30582b636",
+      "size": 209063
+    },
+    "agent-plugins-0.17.0/AEGIS-Claude-Code-0.17.0-linux.tar.gz": {
+      "sha256": "9166398bed8ba4ce6b61a502d4c6ca507470bd6c704811fab16ce9389fb3d17e",
+      "size": 895737
+    },
+    "agent-plugins-0.17.0/AEGIS-Claude-Code-0.17.0-windows.zip": {
+      "sha256": "824f579a7a5996bb315e28319d7b20d2866fdbc52965e032044d17714c3bbe50",
+      "size": 923977
+    },
+    "agent-plugins-0.17.0/AEGIS-Codex-0.17.0-linux.tar.gz": {
+      "sha256": "e228ae91b267834210ac73c0c9ff22210c7b226df06258e261c3c2653c87c75c",
+      "size": 893879
+    },
+    "agent-plugins-0.17.0/AEGIS-Codex-0.17.0-windows.zip": {
+      "sha256": "244f7787712e65f1e3012ac2c3814a0b5658350105aa6916698936e607bb4447",
+      "size": 920619
+    },
+    "agent-plugins-0.17.0/AEGIS-OpenCode-0.17.0-linux.tar.gz": {
+      "sha256": "517b8d0e0700b6bc03b02f9cbadac0e3c3034d216e8304d792afa119632c3403",
+      "size": 892150
+    },
+    "agent-plugins-0.17.0/AEGIS-OpenCode-0.17.0-windows.zip": {
+      "sha256": "9755f04ea6109d90a34663dcf08e166d6e454563545607ccfddb242a62464ea8",
+      "size": 917846
+    },
+    "agent-plugins-0.17.0/AEGIS-Pi-0.17.0-linux.tar.gz": {
+      "sha256": "b50382d00afa82e0d9de78bdc0efbfab32a83cdb65463a94c833c131d0bbd32d",
+      "size": 889330
+    },
+    "agent-plugins-0.17.0/AEGIS-Pi-0.17.0-windows.zip": {
+      "sha256": "74adcce4dc349143008c8e9d91da9e7d80d3411526ebe0f997fb82d195153d9e",
+      "size": 914435
+    },
+    "agent-plugins-0.17.0/AEGIS-Qwen-Code-0.17.0-linux.tar.gz": {
+      "sha256": "586f5cf2d2d21ffca0d12a2bda377cc4c3f8477b54f803c8182b23ab6e3c04fc",
+      "size": 888251
+    },
+    "agent-plugins-0.17.0/AEGIS-Qwen-Code-0.17.0-windows.zip": {
+      "sha256": "37426e35685a78284fb961963abd6a3a5a7afb785ad7fb696266c8dedba8f18a",
+      "size": 914254
+    }
+  },
+  "build_date": "2026-12-25",
+  "build_utc": "2026-12-25T21:28:26.007588+00:00",
+  "product": "aegis",
+  "release_date": "2026-12-25",
+  "schema": 1,
+  "source_branch": "master",
+  "source_changes": [],
+  "source_head": "2ce97ba2cf3f51225d0fc3192b0296a5430d9dc9",
+  "source_patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "version": "0.17.0"
+}

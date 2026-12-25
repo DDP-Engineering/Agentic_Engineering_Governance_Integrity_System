@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "aegis-0.17.0-linux.tar.gz": {
+      "platform": "linux",
+      "sha256": "bdc5557fad360b86ae188aaafb141a1fa9ceade659185a35e7e56525dadc3397",
+      "size": 180766
+    },
+    "aegis-0.17.0-windows.zip": {
+      "platform": "windows",
+      "sha256": "cad8bb23ec862df113ecd2aed525becadd9375fbc14637b8ad02abe30582b636",
+      "size": 209063
+    }
+  },
+  "dependencies": "standard-library-only",
+  "documentation_file_count": 13,
+  "payload_file_count": 18,
+  "product": "aegis",
+  "python": ">=3.11",
+  "release_date": "2026-12-25",
+  "schema": 1,
+  "version": "0.17.0"
+}
