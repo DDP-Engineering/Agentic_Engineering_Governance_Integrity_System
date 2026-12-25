@@ -72,9 +72,11 @@ note (a design recorded as skipped) draws nothing.
    Design decisions prevent build. A link does not display a proposal. Read
    the saved file and check the outgoing response for every block before
    sending it.
-7. **Autopilot presentation:** name the file in `--changed`; omit the diagram
-   display and add no stop. An explicit stop at design still completes the
-   diagrams and leaves the task at design.
+7. **Autopilot presentation:** write the file name, `diagram_TASK-<id>.md`,
+   in `--changed`; omit the diagram display and add no stop. An explicit stop
+   at design still completes the diagrams and leaves the task at design. It
+   does not select the checkpoint presentation: `pause` with the file name in
+   `--changed` and show no diagram.
 
 **Drawing rules:**
 

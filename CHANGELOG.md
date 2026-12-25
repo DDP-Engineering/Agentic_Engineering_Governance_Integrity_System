@@ -29,6 +29,11 @@ All notable changes to AEGIS are documented in this file.
   `report appended` item, so the delivery report can show a complete checklist.
 - Name the coverage table header in the specify card and `###` headings in the
   design card.
+- Finish a skipped design like any other stage in the design card: in
+  checkpoint mode it pauses for the user before `advance --skipped`.
+- Say in the diagram card that autopilot writes the file name
+  `diagram_TASK-<id>.md` in `--changed`, and that an explicit stop at design
+  does not select the checkpoint presentation.
 
 ### Fixed
 

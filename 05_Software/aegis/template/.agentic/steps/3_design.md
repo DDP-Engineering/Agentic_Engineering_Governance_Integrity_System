@@ -20,7 +20,8 @@ constrained path and a reviewer can see why it was chosen.
 
 1. Skip the note when the change stays in one file with no new interface,
    data format or dependency, or when a spec already says how: write the
-   reason in `## Design` and finish with
+   reason in `## Design` and go to **Finish**. A skipped design finishes like
+   any other stage; only its advance differs:
    `python .agentic/aegis.py advance TASK-<id> --skipped --reason "<why>"`.
 2. **Analyze** the Frame, the requirements and the current seams, keeping
    each component's boundaries and invariants. **Challenge** contradictions,
@@ -60,6 +61,8 @@ constrained path and a reviewer can see why it was chosen.
   specify, or stop. When the user continues, `advance TASK-<id>` and read the
   next step file.
 - Autopilot: `advance TASK-<id>` and read the next step file.
+- Skipped design: the same in either mode, with `--skipped --reason "<why>"`
+  on the advance; in checkpoint mode the `pause` asks to accept the skip.
 
 **Done when:**
 

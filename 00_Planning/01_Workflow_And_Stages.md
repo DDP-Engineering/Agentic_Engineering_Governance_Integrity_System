@@ -78,7 +78,9 @@ project context is not loaded for direct changes.
 
 Every task walks one stage order. Specify is skipped when the requirements
 frame recorded already cover the change and it adds nothing they do not say;
-design has its own skip rule. Frame, build and validate are never skipped. An
+design has its own skip rule. Frame, build and validate are never skipped. A
+skipped stage is still a finished one: in checkpoint mode it pauses for the
+user before `advance --skipped`. An
 older journal's `path:` header line is kept and no longer changes the order.
 
 For automated requirements, build records the actual failing selector/command,
