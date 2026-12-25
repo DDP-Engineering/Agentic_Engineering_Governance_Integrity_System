@@ -5,7 +5,8 @@ changes: source-preparation.diff is empty. The source version is 0.17.0 and
 its CHANGELOG.md release date is 2026-12-25. Packaging is a repository
 operation, so no AEGIS task journal was used.
 
-The commit is pushed to `origin/master`. Nothing is tagged or published.
+The commit is pushed to `origin/master`. The annotated tag `aegis-0.17.0`
+marks the commit that records this build; the archives stay local.
 
 ## Construction
 
