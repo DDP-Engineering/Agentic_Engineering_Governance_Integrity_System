@@ -7,7 +7,7 @@ published under the annotated tag `aegis-0.16.1`. The download links refer to
 the local build under `dist/`, which the repository does not track.
 
 AEGIS 0.16.0 was published on 2026-11-16 under the annotated tag
-`aegis-0.16.0`; its records remain in [aegis-0.16.0](aegis-0.16.0/BUILD.md).
+`aegis-0.16.0`.
 
 ## Download the latest built packages
 
@@ -54,10 +54,7 @@ not run.
 
 Use [SHA256SUMS](dist/SHA256SUMS) to verify all archives. See the
 [build record](aegis-0.16.1/BUILD.md) and
-[complete manifest](aegis-0.16.1/delivery-manifest.json) for details. Earlier
-deliveries' records remain in [aegis-0.16.0](aegis-0.16.0/BUILD.md),
-[aegis-0.15.0](aegis-0.15.0/BUILD.md) and
-[aegis-0.14.0](aegis-0.14.0/BUILD.md).
+[complete manifest](aegis-0.16.1/delivery-manifest.json) for details.
 
 ## Layout and rebuild
 
