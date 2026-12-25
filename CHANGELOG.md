@@ -15,8 +15,10 @@ All notable changes to AEGIS are documented in this file.
 
 ### Changed
 
-- Keep a `changed`, `evidence` or `issues` value only within the stage it was
-  recorded for; a new stage no longer shows the previous stage's values.
+- Keep a `changed`, `evidence` or `issues` value within the stage it was
+  recorded for. The next stage shows it once more, marked with its stage as in
+  `(design) note written`, so a stop right after `advance` still reports it;
+  an older value is dropped.
 - Write UTF-8 to a pipe or a file on every platform; a console keeps its own
   encoding.
 - Start a new configuration with `[layout] docs = ["README.md", "docs/"]`, so a

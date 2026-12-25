@@ -187,7 +187,9 @@ Design stay ordinary edits. The commands record what the agent decided; none
 of them checks whether a stage's work is done, and none of them blocks.
 Free-text values are stored on one line; `pause` and `advance` keep a
 `changed`, `evidence` or `issues` value recorded for the same stage unless a
-new one is given, and a new stage starts with none. Both print the `summary`
+new one is given. A value recorded for the stage just left is kept once more,
+marked with that stage as in `(design) note written`, so a stop right after
+`advance` still reports it; an older one is dropped. Both print the `summary`
 block.
 
 The State block, one `key: value` per line:

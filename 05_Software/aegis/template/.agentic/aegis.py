@@ -1929,10 +1929,20 @@ def next_stage(stage: str) -> str:
 
 
 def recorded_value(value: str | None, previous: dict[str, str], key: str, stage: str) -> str:
-    """A new command-line value, or the one already recorded for `stage` when omitted."""
+    """A new command-line value, or the recorded one when omitted.
+
+    A value recorded for `stage` is kept as it is. One recorded for the stage
+    just left is kept once, marked with that stage, so a stop right after a
+    transition still reports it; an older one is dropped.
+    """
     if value is not None:
         return one_line(value)
-    return previous.get(key, "") if previous.get("reported", "").startswith(stage + " - ") else ""
+    kept = previous.get(key, "")
+    earlier = previous.get("reported", "").partition(" - ")[0]
+    if earlier == stage:
+        return kept
+    marked = kept.startswith(tuple(f"({name}) " for name in KNOWN_STAGES))
+    return f"({earlier}) {kept}" if kept and earlier in KNOWN_STAGES and not marked else ""
 
 
 def summary_lines(path: Path) -> list[str]:

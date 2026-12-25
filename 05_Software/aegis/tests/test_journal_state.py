@@ -114,9 +114,9 @@ def test_advance_notes_a_stage_left_without_a_pause_in_checkpoint_mode(tmp_path,
     assert [index for index, line in enumerate(log) if "no pause recorded" in line] == [1]
 
 
-def test_outcomes_recorded_for_one_stage_do_not_carry_into_the_next(tmp_path, monkeypatch,
-                                                                    capsys):
-    """Changed, evidence and issues describe the stage they were given for."""
+def test_outcomes_follow_one_stage_forward_marked_with_their_stage(tmp_path, monkeypatch,
+                                                                   capsys):
+    """Changed, evidence and issues name their stage once it is left, then go."""
     _agentic, aegis, path = new_task(tmp_path, monkeypatch, capsys)
     assert run(aegis, capsys, "pause", path.stem, "--next", "Accept the scope?",
                "--changed", "Frame written", "--evidence", "read src/app.py")[0] == 0
@@ -124,8 +124,16 @@ def test_outcomes_recorded_for_one_stage_do_not_carry_into_the_next(tmp_path, mo
     state = journal(aegis, path)[2]  # the completed record still describes frame
     assert (state["reported"], state["changed"]) == ("frame - completed", "Frame written")
     assert run(aegis, capsys, "pause", path.stem, "--next", "Accept the requirements?")[0] == 0
-    state = journal(aegis, path)[2]
-    assert (state["reported"], state["changed"], state["evidence"]) == ("specify - paused", "", "")
+    state = journal(aegis, path)[2]  # nothing recorded for specify yet
+    assert (state["reported"], state["changed"], state["evidence"]) == (
+        "specify - paused", "(frame) Frame written", "(frame) read src/app.py")
+    # a session that advances and then stops still reports what it gave at `advance`
+    assert run(aegis, capsys, "advance", path.stem, "--changed", "Requirements drafted")[0] == 0
+    out = run(aegis, capsys, "pause", path.stem, "--next", "Start the design")[1]
+    state = journal(aegis, path)[2]  # frame's evidence, two stages old, is gone
+    assert (state["reported"], state["changed"], state["evidence"]) == (
+        "design - paused", "(specify) Requirements drafted", "")
+    assert "Changed:      (specify) Requirements drafted" in out
 
 
 def test_section_writers_take_only_the_section_named_exactly(tmp_path, monkeypatch, capsys):
