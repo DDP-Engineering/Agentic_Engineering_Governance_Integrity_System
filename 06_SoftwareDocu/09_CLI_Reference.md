@@ -888,8 +888,9 @@ component or task is an error, not an empty diagram.
 
 `--out` exists because printing is not portable: a console under a legacy
 code page mangles the characters on the way out, and a diagram that renders
-differently per platform is not a durable artifact. Redirecting stdout to a
-file inherits the same problem; `--out` does not.
+differently per platform is not a durable artifact. Redirected output is
+UTF-8, but a shell such as PowerShell re-encodes it on the way to the file;
+`--out` writes the file itself.
 
 **Examples:**
 
@@ -954,8 +955,8 @@ that separator. Counts describe the source entries, not a split on `; `.
 spreadsheet application guessing the system code page; the register already
 holds characters that guess wrongly. As with `diagram`, `--out` exists because
 printing is not portable - a console under a legacy code page mangles the
-characters on the way out, and redirecting stdout to a file inherits the same
-problem.
+characters on the way out, and a shell may re-encode redirected output on
+the way to the file.
 
 **When to use:** In an audit, a review, or a handover, when someone needs the
 whole register outside the repository - the third reader of the same data.

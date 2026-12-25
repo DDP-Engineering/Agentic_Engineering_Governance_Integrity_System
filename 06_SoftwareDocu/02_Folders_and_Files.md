@@ -336,7 +336,7 @@ row per requirement and complete linked-test and affected-path lists. It
 reports unreadable requirement files separately from rows with validation
 errors. Use `trace --format csv --out docs/traceability-matrix.csv` for a
 spreadsheet file with UTF-8 encoding; a `.csv` suffix alone does not select
-CSV, and shell redirection retains the console encoding.
+CSV, and a shell may re-encode redirected output.
 
 `explain <path>` goes the other way still - point it at a file and it reports
 every requirement whose `affected_paths` cover it, grouped by component, with

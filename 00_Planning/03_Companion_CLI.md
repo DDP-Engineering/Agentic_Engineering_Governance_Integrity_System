@@ -62,10 +62,11 @@ second journal. The journal writers own the header stage, Done checklist, Log,
 Rulings and `## State`; the agent edits Frame, Requirement coverage and Design
 with file tools. The writers record the agent's decision and never judge
 whether a stage's work is done: unticked checklist items, review verdicts not
-both approved at `done`, an empty stage section at a stop, a Log line that
-belongs to a later stage and a record an edit put out of shape print notes,
-never refusals. Malformed input, such as an unknown stage or an empty `--next`,
-exits 1 and writes nothing.
+both approved at `done`, an empty stage section at a stop, a stage left in
+checkpoint mode with no `pause`, a Log line that belongs to a later stage and
+a record an edit put out of shape print notes, never refusals. Malformed
+input, such as an unknown stage or an empty `--next`, exits 1 and writes
+nothing.
 
 ## Resume commands are complementary
 
@@ -186,6 +187,8 @@ sections as implementation or setup changes. History stays in task/Git records.
 Machine-readable JSON is available for `anchor`, `evolution`, `status`,
 and `check`. Each emits one schema-versioned document on stdout; `check
 --run` sends command progress to stderr so stdout remains parseable.
+Output sent to a pipe or a file is UTF-8 on every platform; a console keeps
+its own encoding.
 `trace` exports Markdown (default) or CSV, not JSON. For evolution,
 `--compact --json` returns paths, statuses and areas without before/after hashes;
 the saved evidence remains complete. Ordinary JSON output is unchanged.

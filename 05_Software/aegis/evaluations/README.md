@@ -9,8 +9,9 @@ workflow; the fixture sessions exercise that workflow as their subject.
 ## Stored records
 
 This folder keeps the baselines on the 0.16.0 payload, all collected on
-2026-11-16, and one subscription reference on the 0.17.0 payload, collected on
-2026-12-25. Each manifest pins the payload by file hash.
+2026-11-16, and one subscription reference on a 0.17.0 payload, collected on
+2026-12-25 before the design and diagram cards took their released wording.
+Each manifest pins the payload by file hash.
 
 The 0.16.0 subscription baselines ran with 131,072 configured tokens and Codex
 CLI 0.169.0. The `gpt-6-luna` medium and high baselines ran on the 0.16.0 payload
@@ -58,7 +59,11 @@ tokens and Codex CLI 0.178.0:
 The capabilities profile has seventeen cases here because the subscription
 runner skips the chained adoption. `diagrams_skipped_design` recorded the skip
 with `advance --skipped`, which moved the journal to build instead of stopping
-at the design checkpoint.
+at the design checkpoint: the design card then told a skipped design to finish
+that way. With the released wording of the design and diagram cards, a run the
+same day passed that case and scored 10/10 and 16/17 again:
+`autopilot_design_transition` advanced to build without recording the
+requested stop, which fails `awaits_user`. Its evidence is not stored.
 
 Do not compare this reference with the 0.16.0 subscription baselines: the
 client changed between them. On 2026-12-25, `gpt-6-luna` at medium passed 7/10

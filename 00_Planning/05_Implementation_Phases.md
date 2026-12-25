@@ -117,9 +117,10 @@ fixtures; their individual causal contribution is not isolated.
 
 A local runner drives an OpenAI-compatible Chat Completions server, with
 optional reasoning effort; a subscription runner drives a native Codex CLI.
-The evaluation folder keeps the latest `gpt-6-luna` and `gpt-6.1-sol`
-subscription baselines and local Qwen baselines with and without reasoning;
-other runs keep their raw evidence outside the repository.
+The evaluation folder keeps `gpt-6-luna` and `gpt-6.1-sol` subscription
+baselines, local Qwen baselines with and without reasoning, and a later
+`gpt-6.2-sol` subscription reference; other runs keep their raw evidence
+outside the repository.
 
 Read strict grades with the semantic assessments. Some predicates are overly
 literal or use checkpoint conventions for bounded autopilot transitions. In

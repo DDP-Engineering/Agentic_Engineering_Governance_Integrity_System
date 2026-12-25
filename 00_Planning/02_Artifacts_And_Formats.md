@@ -117,7 +117,7 @@ thereafter. The implemented configuration surface is:
 |---|---|
 | `[commands]` | `test` is the full suite; `test_impacted` may use `{tests}`; any other plain name is available to `check --run`. `timeout` is the default per-command limit and `workdir` selects an application subdirectory. |
 | `[timeouts]` | Optional per-command limits overriding `[commands] timeout`. A timeout means the command proved nothing; it is not reported as a test failure. |
-| `[layout]` | `source`, `tests`, and optional `docs` globs drive traceability/layout checks. `default_branch` can select the diff base. |
+| `[layout]` | `source`, `tests`, and optional `docs` globs drive traceability/layout checks; a new configuration starts `docs` with `README.md` and `docs/`. `default_branch` can select the diff base. |
 | `[review]` | Exact Boolean `enabled` (default `false`) and integer `max_fix_cycles` from 0 through 255 (default 2). |
 | `[records]` | Exact Boolean `commit_fingerprints` (default `false`). While false, `init` maintains a managed `.gitignore` block that excludes the anchor/evolution sidecars; true removes that block so they are committed with the journal. |
 | `[context]` | Integer `page_kb` (`init` writes 24; a missing value or `0` means no budget) is the size budget for `context/project.md`, `context/environment.md` and each knowledge page. `check` warns `context-size` above it and `duplicate-heading` for a level-two heading written twice in one page. |
@@ -143,7 +143,7 @@ test = 5400
 [layout]
 source = ["src/"]
 tests = ["tests/"]
-docs = ["docs/", "README.md"]
+docs = ["README.md", "docs/"]
 
 [review]
 enabled = true
@@ -288,7 +288,9 @@ The CLI also writes:
   with `status` (`working`, `waiting`, `blocked`, `ready` or `done`),
   `reported`, `next`, `must_read`, `changed`, `evidence`, `issues`,
   `spec_compliance`, `implementation_quality` and `review_round`. It is never
-  edited by hand.
+  edited by hand. A `changed`, `evidence` or `issues` value that is not given
+  again stays within its stage; the next stage shows it once more, marked
+  with that stage, and then drops it.
 
 These sections divide ownership deliberately: Frame holds detailed scope,
 Requirement coverage holds behavior mapping, Design and specs hold technical

@@ -165,8 +165,9 @@ python .agentic/aegis.py trace --format csv --out docs/traceability-matrix.csv
 behavior is verified; `explain` names the requirements and journals that
 already govern a path. `trace` exports every requirement as a Markdown table
 or CSV, including coverage, component, verification, linked tests and affected
-paths. All three read only files already in the repository. Use `--out` for
-portable encoding; stdout follows the console encoding.
+paths. All three read only files already in the repository. Use `--out` to
+write a file directly. Output sent to a pipe or a file is UTF-8; a console
+keeps its own encoding.
 
 See the [CLI contract](template/.agentic/CLI.md) for complete syntax.
 

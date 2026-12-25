@@ -42,8 +42,8 @@ All notable changes to AEGIS are documented in this file.
 - Put a space after the `Specification compliance:` and
   `Implementation quality:` summary labels.
 - Correct the CLI reference: a command stopped by its time limit exits 124
-  under `test` only, and a requirement scaffold has no acceptance-criteria
-  field.
+  under `test` only, a requirement scaffold has no acceptance-criteria field,
+  and redirected output is UTF-8 that a shell may still re-encode.
 - Document a lint command that passes on a clean checkout,
   `python -m ruff check template tests`.
 

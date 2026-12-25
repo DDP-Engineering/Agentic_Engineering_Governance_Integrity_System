@@ -79,12 +79,12 @@ test_impacted = "pytest -q {tests}"   # optional: focused regression
 [layout]
 source = ["src/"]                     # where your production code lives
 tests  = ["tests/"]                   # where your tests live
-docs   = ["docs/", "README.md"]       # optional: documentation paths
+docs   = ["README.md", "docs/"]       # documentation paths
 ```
 
-`docs` is optional. It stops declared documentation from being reported as
-outside the layout, while keeping it in the diff and secret scan. It is not
-counted as source, tests, or a stage write zone.
+`docs` starts as `README.md` and `docs/`. It stops declared documentation
+from being reported as outside the layout, while keeping it in the diff and
+secret scan. It is not counted as source, tests, or a stage write zone.
 
 If your application lives in a subfolder rather than at the repository
 root, add one more line and let AEGIS handle the rest:
@@ -200,7 +200,7 @@ suite that ran and failed.
 |---|---|---|
 | `source` | `["src/"]` | No source globs, so the traceability heuristics have nothing to match. |
 | `tests` | `["tests/"]` | No test globs. |
-| `docs` | `[]` | Documentation is reported as sitting outside the layout. It stays in the diff and the secret scan either way. |
+| `docs` | `["README.md", "docs/"]` | Documentation is reported as sitting outside the layout. It stays in the diff and the secret scan either way. |
 | `default_branch` | commented `"develop"` | The base is whatever `origin/HEAD` points at, then a local `master`, then a local `main`, and nothing at all when none of those resolve. |
 
 `default_branch` names the ref every diff is measured from, so it decides what
