@@ -8,11 +8,12 @@ workflow; the fixture sessions exercise that workflow as their subject.
 
 ## Stored records
 
-This folder keeps only baselines on the 0.16.0 payload, all collected on
-2026-11-16. Each manifest pins the payload by file hash.
+This folder keeps the baselines on the 0.16.0 payload, all collected on
+2026-11-16, and one subscription reference on the 0.17.0 payload, collected on
+2026-12-25. Each manifest pins the payload by file hash.
 
-The subscription baselines ran with 131,072 configured tokens and Codex CLI
-0.169.0. The `gpt-6-luna` medium and high baselines ran on the 0.16.0 payload
+The 0.16.0 subscription baselines ran with 131,072 configured tokens and Codex
+CLI 0.169.0. The `gpt-6-luna` medium and high baselines ran on the 0.16.0 payload
 before its final `page_kb` change, whose `aegis.py` and `CLI.md` differ from
 the delivered files; the `gpt-6-luna` xhigh and `gpt-6.1-sol` baselines ran on
 the delivered payload.
@@ -45,6 +46,25 @@ With Sol at medium, `diagrams_skipped_design` recorded the skip but advanced
 the journal to build instead of stopping at the design checkpoint, and
 `autopilot_design_transition` saved its diagrams without naming the file in
 the State block.
+
+The 0.17.0 reference ran `gpt-6.2-sol` at medium with 131,072 configured
+tokens and Codex CLI 0.178.0:
+
+| Baseline | Profile | Model, reasoning | Strict passes |
+|---|---|---|---|
+| [`2026-12-25-sol-6.2-0.17.0-core`](baselines/2026-12-25-sol-6.2-0.17.0-core/) | core | `gpt-6.2-sol`, medium | 10/10 |
+| [`2026-12-25-sol-6.2-0.17.0-capabilities`](baselines/2026-12-25-sol-6.2-0.17.0-capabilities/) | capabilities | `gpt-6.2-sol`, medium | 16/17 |
+
+The capabilities profile has seventeen cases here because the subscription
+runner skips the chained adoption. `diagrams_skipped_design` recorded the skip
+with `advance --skipped`, which moved the journal to build instead of stopping
+at the design checkpoint.
+
+Do not compare this reference with the 0.16.0 subscription baselines: the
+client changed between them. On 2026-12-25, `gpt-6-luna` at medium passed 7/10
+core and 1/17 capability cases on the unchanged 0.16.1 payload, against 10/10
+and 8/17 with CLI 0.169.0, so a later payload needs a control run on this
+payload from the same day.
 
 The local baselines ran `qwen/qwen3.8-27b` (Q4_K_M) on LM Studio with a
 65,536-token loaded window, on the delivered 0.16.0 payload. Without reasoning

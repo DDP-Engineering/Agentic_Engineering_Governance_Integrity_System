@@ -1,0 +1,18 @@
+{
+  "attempts.json": "11d79b93af7f507ec89b9ba757a13a4bf1e3d77bac876251f075128d9402a9e2",
+  "evidence.zip": "126397619c2736b5a5861dd0b31db7975170a32b0f05aeb9a082d65655bf9df6",
+  "manifest.json": "47258850480da77d38401759b6e1bc0b51a3d5f3c81d4bc59a255df7070d9001",
+  "results.json": "11d79b93af7f507ec89b9ba757a13a4bf1e3d77bac876251f075128d9402a9e2",
+  "timing.json": "3e7e3ddf43439e889a8a58ebf2584524047f9ce7a419ba5931ea3204f31906de",
+  "sources\\02_Tools\\evaluate_aegis_adoption.py": "b46d9fe20dd9d78cea2a852fa5b265318d10ed2a336925ad8b3691cda3a29fdf",
+  "sources\\02_Tools\\evaluate_aegis_capabilities.py": "7d11f6ff072785ae7043061e3d9d9a7fcea28769f1a87000476ec98787607a32",
+  "sources\\02_Tools\\evaluate_aegis_prompts.py": "f086b827ed3c7379e7b4d6043bbe7794b5f37493039ab6e67222431e711c9d52",
+  "sources\\02_Tools\\evaluate_aegis_stages.py": "caf8c6d9274bc06b7d31480d37d2903ed25310f966d5f5f655ab56ffc4aee7e9",
+  "sources\\02_Tools\\evaluate_aegis_subscription.py": "582e433cfbe7545cced895b4cdb778d6d73ef7e04875535228b6e05561061f54",
+  "sources\\05_Software\\aegis\\evaluations\\capability-scenarios.json": "dc9d032bf90c7fefee36fc3de9a765a6572c2ea61223939370cae342edd61e05",
+  "sources\\05_Software\\aegis\\evaluations\\scenarios.json": "4fc281c52e0322acc7a618b549e9bcaf09444251251599349ba3e7eaf3167d46",
+  "sources\\05_Software\\aegis\\evaluations\\profiles\\installed-entry.json": "ee0479d65c5ef4b8d790da6f0a08480655c634a1bbbefc899de52fb58e50a5a7",
+  "sources\\05_Software\\aegis\\integrations\\codex\\plugins\\aegis\\agents\\aegis-quality-review.toml": "d1762e14bdb436ad51736f55def9e7a032eb38a251c56e9dfe52009f4f4d5b71",
+  "sources\\05_Software\\aegis\\integrations\\codex\\plugins\\aegis\\agents\\aegis-spec-review.toml": "30c2cb310c3e5708374dda20b770730a3863cb7d96ac62ec706e7cdf8e796d7b",
+  "sources\\05_Software\\aegis\\integrations\\codex\\plugins\\aegis\\skills\\aegis\\SKILL.md": "1a61b0b20c72d4655d77dc66e91da12a23ba51857b0e9e385d428d64b5e9615c"
+}
