@@ -38,7 +38,7 @@ from pathlib import Path
 
 import tomllib
 
-VERSION = "0.16.1"
+VERSION = "0.17.0"
 SCHEMA = 1
 
 AGENTIC = Path(__file__).resolve().parent
@@ -120,7 +120,7 @@ test = "pytest -q"
 # Globs used by the traceability heuristics of `aegis check`.
 source = ["src/"]
 tests = ["tests/"]
-docs = []  # documentation paths; still scanned for secrets, not source
+docs = ["README.md", "docs/"]  # documentation paths; still scanned for secrets, not source
 # default_branch = "develop"            # the ref every diff is measured from
 #
 # Set this when the branch your work merges into is not the one AEGIS would
@@ -1637,7 +1637,8 @@ def one_line(value: str | None) -> str:
 
 def section_bounds(text: str, name: str) -> tuple[int, int] | None:
     """
-    Line span of the body of the first `## <name>...` section.
+    Line span of the body of the first `## <name>` section; the heading
+    may end with a parenthesised note, as `## Done checklist (current stage)`.
 
     Headings inside fenced blocks are content, not structure. The span
     runs from the line after the heading to the next level-two heading
@@ -1661,7 +1662,7 @@ def section_bounds(text: str, name: str) -> tuple[int, int] | None:
             if start is not None:
                 return start, index
             heading, wanted = line[3:].strip().lower(), name.lower()
-            if heading == wanted or heading.startswith(wanted + " "):
+            if heading == wanted or heading.startswith(wanted + " ("):
                 start = index + 1
     return (start, len(lines)) if start is not None else None
 
@@ -1927,9 +1928,11 @@ def next_stage(stage: str) -> str:
     return order[order.index(stage) + 1]
 
 
-def recorded_value(value: str | None, previous: dict[str, str], key: str) -> str:
-    """A new command-line value, or the previously recorded one when omitted."""
-    return one_line(value) if value is not None else previous.get(key, "")
+def recorded_value(value: str | None, previous: dict[str, str], key: str, stage: str) -> str:
+    """A new command-line value, or the one already recorded for `stage` when omitted."""
+    if value is not None:
+        return one_line(value)
+    return previous.get(key, "") if previous.get("reported", "").startswith(stage + " - ") else ""
 
 
 def summary_lines(path: Path) -> list[str]:
@@ -1960,7 +1963,7 @@ def summary_lines(path: Path) -> list[str]:
     if any(shortened for _value, shortened in rendered.values()):
         rendered["Needs user"] = (
             "review full journal before proceeding (summary truncated)", False)
-    return [f"{key + ':':<14}{value}" for key, (value, _shortened) in rendered.items()]
+    return [f"{key + ':':<13} {value}" for key, (value, _shortened) in rendered.items()]
 
 
 def record_reminders(header: dict, repeated: list[str] | tuple, text: str) -> list[str]:
@@ -2052,8 +2055,9 @@ def cmd_pause(args: argparse.Namespace) -> int:
     """
     Record a pause or blocker in the State block, then print the summary.
 
-    Changed, evidence and issues keep their recorded values unless given;
-    review fields follow the configuration. The header stage is unchanged.
+    Changed, evidence and issues keep the values recorded for this stage
+    unless given; review fields follow the configuration. The header stage
+    is unchanged.
     """
     path, data = read_journal(args.task)
     text = read_text(path)
@@ -2068,7 +2072,7 @@ def cmd_pause(args: argparse.Namespace) -> int:
     state = {"status": blocked or "waiting",
              "reported": f"{stage} - {blocked or 'paused'}",
              "next": following, "must_read": must_read(path, stage, args.read),
-             **{key: recorded_value(getattr(args, key), previous, key)
+             **{key: recorded_value(getattr(args, key), previous, key, stage)
                 for key in ("changed", "evidence", "issues")},
              **review_fields(previous, load_config())}
     write_text(path, state_with(text, state))
@@ -2109,6 +2113,11 @@ def cmd_advance(args: argparse.Namespace) -> int:
     unticked = sum(1 for ticked, _item in data["checklist"] if not ticked)
     if unticked and not returning and not args.skipped:
         notes.append(f"{unticked} Done checklist item(s) left unticked")
+    # only `pause` and a return leave the State waiting on the user
+    if (interaction_mode(cfg, header) == "checkpoint" and stage in WORK_STAGES
+            and not returning and not args.skipped
+            and previous.get("status") not in {"waiting", "blocked"}):
+        notes.append(f"no pause recorded for {stage} in checkpoint mode")
     if target == "done" and review_settings(cfg)[0] and (
             previous.get("spec_compliance"), previous.get("implementation_quality")
             ) != ("approved", "approved"):
@@ -2137,7 +2146,8 @@ def cmd_advance(args: argparse.Namespace) -> int:
     state = {"status": status, "reported": reported,
              "next": one_line(args.next) or default,
              "must_read": must_read(path, target, args.read),
-             **{key: recorded_value(getattr(args, key), previous, key)
+             **{key: recorded_value(getattr(args, key), previous, key,
+                                    target if returning else stage)
                 for key in ("changed", "evidence", "issues")},
              **review_fields(previous, cfg, clear=returning)}
     write_text(path, state_with(text, state))
@@ -4700,8 +4710,12 @@ def cmd_report(args: argparse.Namespace) -> int:
     base = str(header.get("base", "")).strip()
     basis = f"task base {base[:7]}" if base else "merge base"
     files, added, gaps, reason = collect_diff(cfg, base)
+    # the change a human approves: the workflow's own records are not part of it
+    files = [name for name in files if not name.startswith(".agentic/")]
+    added = [pair for pair in added if not pair[0].startswith(".agentic/")]
+    gaps = [name for name in gaps if not name.startswith(".agentic/")]
     diff_line = (f"unavailable ({reason})" if reason else
-                 f"{len(files)} file(s) changed, {len(added)} line(s) added"
+                 f"{len(files)} file(s) changed, {len(added)} line(s) added outside .agentic/"
                  + (f"; {len(gaps)} file(s) not content-scanned" if gaps else ""))
     counts = {"ERROR": 0, "WARN": 0, "NOTE": 0}
     for level, _slug, _path, _message in run_checks(cfg, args.task):
@@ -4742,7 +4756,7 @@ def cmd_report(args: argparse.Namespace) -> int:
 
 
 def state_arguments(parser: argparse.ArgumentParser) -> None:
-    """The State options shared by pause and advance; omitted ones keep their value."""
+    """The State options shared by pause and advance; omitted ones keep the stage's value."""
     parser.add_argument("--read", action="append",
                         help="a repository path the next session must read "
                              "(repeatable or comma-separated)")
@@ -4929,9 +4943,12 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     """Parse arguments and dispatch; expected errors exit 1, no traceback."""
     for stream in (sys.stdout, sys.stderr):
-        try:  # a title may hold characters the console encoding cannot render
-            stream.reconfigure(errors="replace")
-        except (AttributeError, OSError):  # pragma: no cover - non-tty streams
+        try:
+            if stream.isatty():  # a title may hold characters the console cannot render
+                stream.reconfigure(errors="replace")
+            else:  # a pipe or a file is read as UTF-8, whatever the code page
+                stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, OSError):  # pragma: no cover - replaced streams
             pass
     args = build_parser().parse_args(argv)
     try:

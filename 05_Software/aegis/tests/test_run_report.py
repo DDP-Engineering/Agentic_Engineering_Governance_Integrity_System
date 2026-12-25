@@ -1707,6 +1707,7 @@ def test_report_diffs_against_the_recorded_task_base(tmp_path, capsys):
     assert aegis.main(["report", "TASK-ab12"]) == 0
     scoped_basis, scoped = reported_basis_and_count("TASK-ab12")
     assert scoped_basis == f"task base {head[:7]}"
+    assert scoped == 1  # src/mine.py; the journal and the config under .agentic/ do not count
 
     # without the header line the merge-base measurement returns, and counts
     # the earlier commit as this task's work too

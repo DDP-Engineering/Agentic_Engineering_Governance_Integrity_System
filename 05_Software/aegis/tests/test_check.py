@@ -496,13 +496,16 @@ def test_outside_layout_ignores_the_pointer_files_init_creates(tmp_path,
 
 @needs_git
 def test_outside_layout_fires_for_a_stray_file_only(tmp_path, capsys):
+    """The default layout holds source, tests, README.md and docs/."""
     _agentic, aegis = make_git_repo(tmp_path)
-    write(tmp_path / "docs" / "notes.md", "stray\n")
+    write(tmp_path / "notes" / "notes.md", "stray\n")
+    write(tmp_path / "README.md", "usage\n")
+    write(tmp_path / "docs" / "guide.md", "guide\n")
     write(tmp_path / "tests" / "test_app.py", "def test_app():\n    assert 1\n")
     git(tmp_path, "add", "-A")  # `git diff` does not see untracked files
     out = run_check(aegis, capsys)
     hits = lines_for(out, "outside-layout")
-    assert len(hits) == 1 and "docs/notes.md" in hits[0]
+    assert len(hits) == 1 and "notes/notes.md" in hits[0]
 
 
 @needs_git

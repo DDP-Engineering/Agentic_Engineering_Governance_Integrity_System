@@ -83,7 +83,8 @@ Then prove it, once, with no candidate edit afterwards:
     exit. A failure this task introduced goes back to the stage that owns it;
     a pre-existing failure is named and kept out of scope. A failure or
     limitation that remains also goes in `--issues` when you pause.
-11. Run `python .agentic/aegis.py report TASK-<id>` and read what it appends.
+11. Tick the Done checklist items that are met, then run
+    `python .agentic/aegis.py report TASK-<id>` and read what it appends.
 
 **Finish:**
 
@@ -114,6 +115,5 @@ workflow: confirm that its recorded proof still describes the checkout, then
 - [ ] explicit review approved, when enabled
 - [ ] final `check --strict --run` result logged truthfully after the last edit
 - [ ] remaining warnings and pre-existing failures explained
-- [ ] `report` appended
 
 **Skip when:** Never.

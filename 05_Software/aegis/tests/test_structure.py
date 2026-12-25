@@ -549,6 +549,8 @@ def test_specify_proves_behavior_coverage_and_verification_quality():
         assert phrase in specify, phrase
     assert "Each atomic behavior maps to exactly one requirement" in " ".join(task.split())
     assert "| Frame outcome | Atomic behavior | Requirement | Verification |" in task
+    # a new journal has no table yet, so the card the agent reads names its header
+    assert "| Frame outcome | Atomic behavior | Requirement | Verification |" in specify
     assert "independently verifiable responses" in requirement
     assert "## Assumptions and open decisions" in spec
     assert "## Requirement coverage" in task
@@ -561,7 +563,7 @@ def test_design_scales_depth_and_keeps_proposals_out_of_current_knowledge():
     design = " ".join(design.split())
     validate = " ".join(validate.split())
 
-    for phrase in ("about 30 lines", "**Approach**", "**Interfaces and data**",
+    for phrase in ("about 30 lines", "`###` headings", "**Approach**", "**Interfaces and data**",
                    "**Files and test seams**", "**Risks and open decisions**",
                    "**Requirement map**", "primary flow", "failure recovery",
                    "security, concurrency, compatibility or migration",
@@ -571,6 +573,13 @@ def test_design_scales_depth_and_keeps_proposals_out_of_current_knowledge():
     # the proposal lives in the task; current pages change only after build
     assert "Leave knowledge pages unchanged" in design
     assert "reviewed code and tests" in validate
+
+
+def test_validate_ticks_the_checklist_before_the_delivery_report():
+    """The report counts ticked items, so it runs after them and is not one itself."""
+    validate = " ".join((PAYLOAD / "steps" / "5_validate.md").read_text("utf-8").split())
+    assert "Tick the Done checklist items that are met, then run" in validate
+    assert "`report` appended" not in validate
 
 
 #: an f-string whose braces contain a double-quoted string needs the

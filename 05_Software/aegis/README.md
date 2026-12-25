@@ -207,12 +207,13 @@ payloads. See `06_SoftwareDocu/09_CLI_Reference.md` for the command contracts.
 
 ## Documentation layout
 
-In `.agentic/aegis.toml`, set optional `[layout] docs` globs for project
-documentation, such as `docs = ["docs/", "README.md", "CHANGELOG.md"]`.
-Declared documentation no longer produces `outside-layout` warnings, while
+In `.agentic/aegis.toml`, `[layout] docs` holds the globs for project
+documentation. A new configuration starts with `["README.md", "docs/"]`; add
+the project's own, such as `docs = ["docs/", "README.md", "CHANGELOG.md"]`.
+Declared documentation produces no `outside-layout` warnings, while
 remaining in secret scanning. It does not count as source or test coverage
 and does not change stage write zones. Overlapping source/tests globs retain
-their existing checks; an omitted or empty docs list preserves prior behavior.
+their existing checks.
 
 ## Compact resume and stage reporting
 

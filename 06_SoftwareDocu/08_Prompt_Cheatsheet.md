@@ -44,8 +44,9 @@ Validate checklist does not itself prevent review approval. Current passing
 tests cannot recreate missing historical red or anchor evidence. Unperformed
 evolution remains unchecked with its applicability reason or verification gap.
 
-Validate closes the task. After the final proof, `log` its result once, run
-`report` and read it, then `pause --next "Close the task?"` in checkpoint mode,
+Validate closes the task. After the final proof, `log` its result once, tick
+the checklist items that are met, run `report` and read it, then
+`pause --next "Close the task?"` in checkpoint mode,
 or `advance` to `done` in autopilot when the proof passed; a failed proof
 pauses as blocked. An edit after the proof needs fresh review and proof. A
 return with `advance --to <stage>` clears enabled-review verdicts and keeps

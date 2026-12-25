@@ -11,6 +11,9 @@ readable and replace the old Handoff and Stage report on first write.
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -86,9 +89,65 @@ def test_advance_follows_the_full_path_and_prints_the_next_card(tmp_path, monkey
     assert section(aegis, text, "done checklist") == aegis.done_when("specify")
     unticked = aegis.done_when("frame").count("- [ ]")
     assert data["log"][-1].endswith(
-        f"frame: completed; next specify ({unticked} Done checklist item(s) left unticked)")
+        f"frame: completed; next specify ({unticked} Done checklist item(s) left unticked; "
+        "no pause recorded for frame in checkpoint mode)")
     assert summary_fields(out.split("Note:")[0])["Stage"] == "frame - completed"
     assert out.rstrip().endswith("Next: read .agentic/steps/2_specify.md and continue specify")
+
+
+def test_advance_notes_a_stage_left_without_a_pause_in_checkpoint_mode(tmp_path, monkeypatch,
+                                                                       capsys):
+    """A checkpoint the agent did not stop at shows in the Log; it is never refused."""
+    _agentic, aegis, path = new_task(tmp_path, monkeypatch, capsys)
+    code, out = run(aegis, capsys, "advance", path.stem)
+    assert code == 0
+    assert "Note: no pause recorded for frame in checkpoint mode; recorded in the Log" in out
+    # a pause, a recorded skip and autopilot each leave nothing to point out
+    assert run(aegis, capsys, "pause", path.stem, "--next", "Accept the requirements?")[0] == 0
+    assert "no pause recorded" not in run(aegis, capsys, "advance", path.stem)[1]
+    assert "no pause recorded" not in run(aegis, capsys, "advance", path.stem, "--skipped",
+                                          "--reason", "one function")[1]
+    write(path, path.read_text(encoding="utf-8").replace(
+        "interaction: checkpoint", "interaction: autopilot", 1))
+    assert "no pause recorded" not in run(aegis, capsys, "advance", path.stem)[1]
+    log = journal(aegis, path)[1]["log"]
+    assert [index for index, line in enumerate(log) if "no pause recorded" in line] == [1]
+
+
+def test_outcomes_recorded_for_one_stage_do_not_carry_into_the_next(tmp_path, monkeypatch,
+                                                                    capsys):
+    """Changed, evidence and issues describe the stage they were given for."""
+    _agentic, aegis, path = new_task(tmp_path, monkeypatch, capsys)
+    assert run(aegis, capsys, "pause", path.stem, "--next", "Accept the scope?",
+               "--changed", "Frame written", "--evidence", "read src/app.py")[0] == 0
+    assert run(aegis, capsys, "advance", path.stem)[0] == 0
+    state = journal(aegis, path)[2]  # the completed record still describes frame
+    assert (state["reported"], state["changed"]) == ("frame - completed", "Frame written")
+    assert run(aegis, capsys, "pause", path.stem, "--next", "Accept the requirements?")[0] == 0
+    state = journal(aegis, path)[2]
+    assert (state["reported"], state["changed"], state["evidence"]) == ("specify - paused", "", "")
+
+
+def test_section_writers_take_only_the_section_named_exactly(tmp_path, monkeypatch, capsys):
+    """A design heading that starts like `State` or `Log` keeps its own text."""
+    _agentic, aegis, path = new_task(tmp_path, monkeypatch, capsys)
+    notes = "## State machine\n\nidle, then running\n\n## Log format\n\none line per event\n"
+    write(path, path.read_text(encoding="utf-8").replace("## Log\n", notes + "\n## Log\n", 1))
+    assert run(aegis, capsys, "pause", path.stem, "--next", "Accept the scope?")[0] == 0
+    assert run(aegis, capsys, "log", path.stem, "decision recorded")[0] == 0
+    text, data, state = journal(aegis, path)
+    assert notes in text
+    assert state["status"] == "waiting" and data["log"][-1].endswith("frame: decision recorded")
+
+
+def test_piped_output_is_utf8_whatever_the_code_page(tmp_path, monkeypatch, capsys):
+    """An agent host reads the CLI through a pipe and decodes UTF-8."""
+    agentic, _aegis, _path = new_task(tmp_path, monkeypatch, capsys, "Țară și oraș — export")
+    env = {key: value for key, value in os.environ.items()
+           if key not in {"PYTHONUTF8", "PYTHONIOENCODING"}}
+    done = subprocess.run([sys.executable, str(agentic / "aegis.py"), "status"], cwd=tmp_path,
+                          env=env, capture_output=True, check=True, timeout=60)
+    assert "Țară și oraș — export" in done.stdout.decode("utf-8")
 
 
 def test_new_journals_carry_no_path_and_advance_has_no_path_option(tmp_path, monkeypatch,
@@ -331,7 +390,8 @@ def test_advance_closes_a_legacy_deliver_journal_and_replaces_old_sections(tmp_p
     agentic, aegis = make_repo(tmp_path)
     aegis.main(["init"])
     path = write_task(agentic, "TASK-ab12", stage="deliver")
-    write(path, path.read_text(encoding="utf-8") + LEGACY.replace("current: build", "current: deliver"))
+    write(path, path.read_text(encoding="utf-8") + LEGACY.replace(
+        "current: build", "current: deliver").replace("stage: build", "stage: deliver"))
     assert run(aegis, capsys, "advance", "ab12")[0] == 0
     text, data, state = journal(aegis, path)
     assert data["header"]["stage"] == "done"
@@ -369,6 +429,7 @@ def test_pause_records_a_waiting_state_and_prints_the_summary(tmp_path, monkeypa
     fields = summary_fields(out)
     assert fields["Needs user"] == "yes" and fields["Next"] == "Accept the framed scope?"
     assert fields["Evidence"] == "read src/app.py"
+    assert "Specification compliance: disabled\n" in out  # a long label keeps its space
 
 
 def test_pause_blocked_keeps_recorded_outcomes(tmp_path, monkeypatch, capsys):

@@ -25,11 +25,13 @@ the detail alone.
 **Steps:**
 
 1. **Analyze.** List the atomic behaviors in the journal's `## Requirement
-   coverage` table, one row each. A behavior is atomic when it has one
-   trigger or state and one observable response. Each response that can fail
-   on its own — every error response included — is its own row and its own
-   requirement. Cover each proposed behavior and success signal the Frame
-   accepted, with its boundary, failure and recovery cases.
+   coverage` table, one row each, under the header
+   `| Frame outcome | Atomic behavior | Requirement | Verification | Design decision or no impact |`.
+   Fill the first four columns; design fills the last. A behavior is atomic
+   when it has one trigger or state and one observable response. Each
+   response that can fail on its own — every error response included — is its
+   own row and its own requirement. Cover each proposed behavior and success
+   signal the Frame accepted, with its boundary, failure and recovery cases.
 2. For each row, reuse an existing requirement only when actor, trigger,
    response, constraints and observable outcome all match; otherwise revise
    it deliberately or create one with `python .agentic/aegis.py req

@@ -358,7 +358,7 @@ Each key's default value and its behavior when absent are in the
 | `[timeouts] <name>` | Per-command limit; takes precedence over `[commands] timeout`. Only a positive integer sets a limit. |
 | `[commands] workdir` | Repository-relative directory in which commands run. |
 | `[layout] source / tests` | Globs that tell the heuristics what is code and what is test. |
-| `[layout] docs` | Optional documentation globs accepted by the layout check; still secret-scanned, not counted as code, tests, or stage write zones. |
+| `[layout] docs` | Documentation globs accepted by the layout check, `README.md` and `docs/` by default; still secret-scanned, not counted as code, tests, or stage write zones. |
 | `[layout] default_branch` | The ref every diff is measured from. Without it the base is `origin/HEAD`, then a local `master`, then a local `main`. |
 | `[zones] <stage>` | What that stage may write besides `.agentic/` - `"source"`, `"tests"`, or nothing. Omit a stage to leave it unconstrained. |
 | `[check] ignore` | Globs excluded from every check. |

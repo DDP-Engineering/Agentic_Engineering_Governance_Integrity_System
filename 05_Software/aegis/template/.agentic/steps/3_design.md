@@ -27,7 +27,8 @@ constrained path and a reviewer can see why it was chosen.
    infeasible constraints, hidden coupling and missing failure behavior
    before choosing a shape. A new interface that calls an existing function
    does not conflict with that function's contract.
-3. Write the note in `## Design`, about 30 lines, under these headings:
+3. Write the note in `## Design`, about 30 lines, under these `###` headings;
+   a `##` heading would end the section:
    - **Approach**: the chosen shape and its primary flow, why, and any
      rejected alternative worth knowing.
    - **Interfaces and data**: inputs, outputs, defaults, errors and failure

@@ -221,7 +221,8 @@ candidate change requires fresh proof. If validation changes a repository file
 outside `.agentic/`, the agent reruns `evolution` first so the saved report
 matches the final candidate.
 
-The agent logs the result once and appends the closing report:
+The agent logs the result once, ticks the checklist items that are met and
+appends the closing report:
 
 ```bash
 python .agentic/aegis.py log TASK-8b12 "final: check --task TASK-8b12 --strict --run exit 0; test ran; no warnings"

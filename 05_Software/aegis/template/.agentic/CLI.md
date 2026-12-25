@@ -14,7 +14,8 @@ python .agentic/aegis.py <command>
 
 Use `python3` instead of `python` on systems where that is the available
 Python 3.11-or-newer command. Paths and examples below are relative to the
-repository root.
+repository root. Output that goes to a pipe or a file is UTF-8 on every
+platform; a console keeps its own encoding.
 
 The CLI scaffolds artifacts, writes task-journal state, runs configured
 project commands, and reports advisory findings. It does not replace the
@@ -185,8 +186,9 @@ Log, the Rulings and the `## State` block. Frame, Requirement coverage and
 Design stay ordinary edits. The commands record what the agent decided; none
 of them checks whether a stage's work is done, and none of them blocks.
 Free-text values are stored on one line; `pause` and `advance` keep a
-previously recorded `changed`, `evidence` or `issues` value unless a new one is
-given, and both print the `summary` block.
+`changed`, `evidence` or `issues` value recorded for the same stage unless a
+new one is given, and a new stage starts with none. Both print the `summary`
+block.
 
 The State block, one `key: value` per line:
 
@@ -236,9 +238,10 @@ user and enabled review verdicts are cleared while the consumed round is kept.
 `--skipped` records a skipped stage. Reaching `done` closes the implementation
 guidance; commit, push and integration belong to the developer.
 
-Unticked Done checklist items and, with explicit review enabled, verdicts
-that are not both approved at `done` are noted in the Log line and on
-stdout. They never stop the transition.
+Unticked Done checklist items, a stage left in checkpoint mode with no `pause`
+recorded for it and, with explicit review enabled, verdicts that are not both
+approved at `done` are noted in the Log line and on stdout. They never stop
+the transition.
 
 **When to use:** When the current stage's work is finished, when the user
 accepts a stage boundary in checkpoint mode, or when a later stage finds that
@@ -678,11 +681,11 @@ are `ERROR`, `WARN`, or `NOTE`.
 Without `--strict`, findings do not block work and the command exits zero.
 Read them and correct real issues or record why a finding does not apply.
 
-Set optional `[layout] docs` globs for documentation outside source/tests,
-for example `docs = ["docs/", "README.md", "CHANGELOG.md"]`. These paths
-remain in secret scanning and the diff; they do not count as source, tests,
-or stage write zones. Existing source/tests matches still apply if globs
-overlap. The default empty list preserves existing layout checks.
+`[layout] docs` holds globs for documentation outside source/tests. The
+default is `["README.md", "docs/"]`; add the project's own, for example
+`docs = ["docs/", "README.md", "CHANGELOG.md"]`. These paths remain in secret
+scanning and the diff; they do not count as source, tests, or stage write
+zones. Existing source/tests matches still apply if globs overlap.
 A legacy journal held at `deliver` with unticked checklist items still warns;
 a pause is not evidence that its items are complete.
 
@@ -863,7 +866,9 @@ that header falls back to the merge base with the default branch and says
 `diff vs merge base`, which on a branch carrying earlier work counts that work
 as this task's own. `check --task` uses the same basis, so the two agree.
 Leave `base:` alone once it is written; changing it changes what every later
-report claims the task did.
+report claims the task did. The diff line counts the files changed and the
+lines added outside `.agentic/`: the workflow's own records are not part of
+the change a reader approves.
 
 **Examples:**
 
